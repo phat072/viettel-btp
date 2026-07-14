@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cẩm nang Kinh doanh & Kỹ thuật — Chuyển đổi CSDL Công chứng (QĐ 3727/QĐ-BTP)</title>
+<style>
+:root{
+  --vt-red:#EE0033;
+  --vt-red-dark:#C4001F;
+  --vt-ink:#1A1A1A;
+  --vt-slate:#2B2F36;
+  --vt-grey:#5A6472;
+  --vt-line:#E7E9EE;
+  --vt-bg:#F5F6F8;
+  --vt-soft:#FFF1F3;
+  --vt-green:#0A8F5B;
+  --vt-amber:#F5A300;
+  --vt-blue:#1667D6;
+  --shadow:0 10px 30px rgba(20,20,30,.08);
+  --shadow-sm:0 4px 14px rgba(20,20,30,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  color:var(--vt-ink);background:var(--vt-bg);line-height:1.6;font-size:16px;
+}
+a{color:var(--vt-red);text-decoration:none}
+h1,h2,h3,h4{line-height:1.25;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* ===== HEADER / HERO ===== */
+.hero{
+  background:linear-gradient(135deg,#EE0033 0%,#B00027 55%,#7A001B 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(255,255,255,.16),transparent 62%);
+}
+.hero-inner{position:relative;z-index:2;padding:54px 0 60px}
+.brand-row{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.brand-mark{display:flex;align-items:center;gap:12px}
+.brand-logo{
+  width:44px;height:44px;border-radius:11px;background:#fff;color:var(--vt-red);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;
+  letter-spacing:-.5px;box-shadow:0 6px 18px rgba(0,0,0,.22)
+}
+.brand-name{font-weight:700;font-size:18px;letter-spacing:.3px}
+.brand-sub{font-size:12.5px;opacity:.85;font-weight:400}
+.tag-pill{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:18px;
+  backdrop-filter:blur(3px)
+}
+.hero h1{font-size:40px;font-weight:800;letter-spacing:-.5px;max-width:880px}
+.hero .lead{font-size:18px;opacity:.94;margin-top:16px;max-width:760px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:26px;margin-top:30px}
+.hero-meta .m{display:flex;flex-direction:column}
+.hero-meta .m b{font-size:22px;font-weight:800}
+.hero-meta .m span{font-size:12.5px;opacity:.85;text-transform:uppercase;letter-spacing:.6px}
+.hero-meta .m.hot b{color:#FFD23F}
+
+/* ===== NAV / TOC ===== */
+.toc{background:#fff;border-bottom:1px solid var(--vt-line);position:sticky;top:0;z-index:40;box-shadow:var(--shadow-sm)}
+.toc-inner{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+.toc a{
+  white-space:nowrap;font-size:13.5px;font-weight:600;color:var(--vt-slate);
+  padding:8px 14px;border-radius:8px;transition:.15s
+}
+.toc a:hover{background:var(--vt-soft);color:var(--vt-red)}
+
+/* ===== SECTIONS ===== */
+section{padding:52px 0;border-bottom:1px solid var(--vt-line)}
+section:nth-child(even){background:#fff}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:30px}
+.sec-num{
+  flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:var(--vt-red);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:var(--shadow-sm)
+}
+.sec-head h2{font-size:27px;font-weight:800;letter-spacing:-.3px}
+.sec-head p{margin:5px 0 0;color:var(--vt-grey);font-size:15px}
+.eyebrow{color:var(--vt-red);font-weight:700;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+
+/* ===== CARDS / GRID ===== */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--vt-line);border-radius:16px;padding:22px;box-shadow:var(--shadow-sm)}
+section:nth-child(even) .card{background:var(--vt-bg)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{margin:0;color:var(--vt-slate);font-size:14.5px}
+.card .ico{margin-bottom:14px}
+
+.kw-card{border-top:4px solid var(--vt-red)}
+.callout{
+  background:var(--vt-soft);border-left:5px solid var(--vt-red);border-radius:0 12px 12px 0;
+  padding:18px 22px;margin:22px 0;font-size:15px
+}
+.callout.green{background:#E9F8F1;border-color:var(--vt-green)}
+.callout.amber{background:#FFF7E6;border-color:var(--vt-amber)}
+.callout b{color:var(--vt-red-dark)}
+.callout.green b{color:var(--vt-green)}
+.callout.amber b{color:#B87A00}
+
+/* ===== 5 RULES ===== */
+.rule{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px dashed var(--vt-line)}
+.rule:last-child{border-bottom:0}
+.rule .n{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:var(--vt-red);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rule h4{font-size:16px;color:var(--vt-red-dark)}
+.rule p{margin:3px 0 0;color:var(--vt-slate);font-size:14.5px}
+
+/* ===== FLOW DIAGRAM ===== */
+.flow-svg{width:100%;height:auto;display:block}
+.figure{background:#fff;border:1px solid var(--vt-line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm);margin:8px 0}
+section:nth-child(even) .figure{background:var(--vt-bg)}
+.figcap{font-size:13px;color:var(--vt-grey);text-align:center;margin-top:12px;font-style:italic}
+
+/* ===== TIMELINE ===== */
+.tl{position:relative;margin:24px 0 8px;padding-left:6px}
+.tl-row{display:grid;grid-template-columns:130px 1fr;gap:18px;position:relative;padding-bottom:22px}
+.tl-row:last-child{padding-bottom:0}
+.tl-date{font-weight:800;color:var(--vt-red);font-size:14px;text-align:right;padding-top:2px}
+.tl-body{border-left:3px solid var(--vt-line);padding-left:20px;position:relative}
+.tl-body::before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--vt-red)}
+.tl-row.hot .tl-body::before{background:var(--vt-red)}
+.tl-body h4{font-size:15.5px}
+.tl-body p{margin:4px 0 0;font-size:14px;color:var(--vt-slate)}
+
+/* ===== TABLE ===== */
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--vt-line);box-shadow:var(--shadow-sm)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px;min-width:640px}
+thead th{background:var(--vt-red);color:#fff;text-align:left;padding:12px 14px;font-weight:700;font-size:13.5px}
+tbody td{padding:11px 14px;border-top:1px solid var(--vt-line);vertical-align:top;color:var(--vt-slate)}
+tbody tr:nth-child(even){background:#FAFBFC}
+tbody td b{color:var(--vt-ink)}
+.hl-row td{background:var(--vt-soft)!important}
+
+/* ===== STEP CARDS (7 buoc) ===== */
+.step{display:grid;grid-template-columns:64px 1fr;gap:18px;margin-bottom:16px}
+.step .badge{
+  background:var(--vt-red);color:#fff;border-radius:14px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:12px 0;box-shadow:var(--shadow-sm)
+}
+.step .badge small{font-size:10px;opacity:.85;letter-spacing:.5px}
+.step .badge b{font-size:22px;line-height:1}
+.step .content{background:#fff;border:1px solid var(--vt-line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow-sm)}
+section:nth-child(even) .step .content{background:var(--vt-bg)}
+.step .content h4{font-size:16.5px}
+.step .content .meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--vt-soft);color:var(--vt-red-dark)}
+.chip.who{background:#EAF1FC;color:var(--vt-blue)}
+.chip.out{background:#E9F8F1;color:var(--vt-green)}
+.step .content ul{margin:8px 0 0;padding-left:18px}
+.step .content li{font-size:14px;color:var(--vt-slate);margin-bottom:4px}
+
+.phase-tag{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:.5px;
+  padding:6px 14px;border-radius:8px;margin:14px 0 12px}
+.phase-a{background:var(--vt-soft);color:var(--vt-red-dark)}
+.phase-b{background:#E9F8F1;color:var(--vt-green)}
+
+/* ===== SCRIPT / dialogue ===== */
+.script{background:#0F1216;color:#EAECEF;border-radius:16px;padding:26px;box-shadow:var(--shadow)}
+.script h3{color:#fff;margin-bottom:14px}
+.bubble{background:#1B2027;border-left:3px solid var(--vt-red);border-radius:0 10px 10px 0;padding:13px 16px;margin:12px 0}
+.bubble .who{font-size:12px;color:#8B93A1;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+.bubble p{margin:5px 0 0;font-size:15px;color:#F0F2F5}
+.bubble.you{border-color:var(--vt-red)}
+.bubble.key{border-color:var(--vt-amber);background:#241E0E}
+
+/* ===== Q&A ===== */
+.qa{background:#fff;border:1px solid var(--vt-line);border-radius:14px;overflow:hidden;margin-bottom:12px;box-shadow:var(--shadow-sm)}
+section:nth-child(even) .qa{background:var(--vt-bg)}
+.qa .q{padding:15px 20px;font-weight:700;font-size:15px;display:flex;gap:12px;align-items:flex-start}
+.qa .q .qm{color:var(--vt-red);font-weight:800;flex:0 0 auto}
+.qa .a{padding:0 20px 16px 46px;color:var(--vt-slate);font-size:14.5px}
+.qa .a b{color:var(--vt-ink)}
+
+/* ===== data groups ===== */
+.dg{display:grid;grid-template-columns:56px 1fr;gap:14px;background:#fff;border:1px solid var(--vt-line);
+  border-radius:12px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow-sm)}
+section:nth-child(even) .dg{background:var(--vt-bg)}
+.dg .code{width:56px;height:56px;border-radius:10px;background:var(--vt-red);color:#fff;font-weight:800;
+  font-size:20px;display:flex;align-items:center;justify-content:center}
+.dg h4{font-size:15.5px}
+.dg p{margin:3px 0 0;font-size:13.5px;color:var(--vt-grey)}
+.dg .ent{margin-top:6px;font-size:12.5px;color:var(--vt-slate)}
+.dg .ent code{background:var(--vt-soft);color:var(--vt-red-dark);padding:1px 7px;border-radius:5px;font-size:12px;margin:2px 3px 2px 0;display:inline-block}
+
+/* ===== checklist ===== */
+.check{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;background:#fff;border:1px solid var(--vt-line);
+  border-radius:11px;margin-bottom:9px;box-shadow:var(--shadow-sm)}
+section:nth-child(even) .check{background:var(--vt-bg)}
+.check .box{flex:0 0 auto;width:24px;height:24px;border:2px solid var(--vt-red);border-radius:7px;
+  display:flex;align-items:center;justify-content:center;color:var(--vt-red);font-weight:800;font-size:14px}
+.check p{margin:0;font-size:14.5px;color:var(--vt-slate)}
+.check p b{color:var(--vt-ink)}
+
+/* ===== pillars ===== */
+.pillar{text-align:center;background:#fff;border:1px solid var(--vt-line);border-radius:16px;padding:24px 16px;box-shadow:var(--shadow-sm)}
+section:nth-child(even) .pillar{background:var(--vt-bg)}
+.pillar .big{font-size:26px;font-weight:800;color:var(--vt-red);margin-bottom:4px}
+.pillar h4{font-size:15px;margin-bottom:6px}
+.pillar p{font-size:13.5px;color:var(--vt-grey);margin:0}
+
+/* ===== footer ===== */
+footer{background:#0F1216;color:#C7CCD4;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer .fl b{color:#fff;font-size:16px}
+footer .fl p{margin:4px 0 0;font-size:13px;opacity:.8}
+footer .fr{font-size:13px;text-align:right;opacity:.8}
+
+.mono{font-family:'Consolas','SF Mono',monospace;font-size:13px;background:#0F1216;color:#8AE234;
+  padding:2px 7px;border-radius:5px}
+
+.key-line{font-size:20px;font-weight:800;color:var(--vt-red);text-align:center;margin:20px 0;letter-spacing:-.2px}
+
+@media(max-width:860px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  .tl-row{grid-template-columns:92px 1fr}
+  .tl-date{font-size:12.5px}
+  .step{grid-template-columns:52px 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="brand-row">
+      <div class="brand-mark">
+        <div class="brand-logo">VT</div>
+        <div>
+          <div class="brand-name">Viettel Tỉnh × OSP</div>
+          <div class="brand-sub">Tài liệu nội bộ · Đội đầu mối kinh doanh</div>
+        </div>
+      </div>
+    </div>
+    <span class="tag-pill">● Dịch vụ chuyển đổi CSDL Công chứng lên CSDLCC Bộ Tư pháp</span>
+    <h1>Cẩm nang Kinh doanh &amp; Kỹ thuật<br>Chuyển đổi dữ liệu công chứng theo Quyết định 3727/QĐ-BTP</h1>
+    <p class="lead">Từ bối cảnh pháp lý → cách tiếp cận &amp; chốt Sở → kịch bản nói chuyện → kiến thức kỹ thuật sơ bộ để trả lời khi khách hỏi sâu. Đọc từ trên xuống là chạy được một tỉnh.</p>
+    <div class="hero-meta">
+      <div class="m"><b>QĐ 3727/QĐ-BTP</b><span>Ngày 29/12/2025</span></div>
+      <div class="m hot"><b>30/9/2026</b><span>Hạn chót chuyển đổi (CV 4676)</span></div>
+      <div class="m"><b>34 tỉnh</b><span>Cùng chạy 1 lần</span></div>
+      <div class="m"><b>7 nhóm · A→G</b><span>Cấu trúc dữ liệu chuẩn</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TOC ============ -->
+<nav class="toc">
+  <div class="wrap toc-inner">
+    <a href="#s1">1 · Tóm tắt 5 điều</a>
+    <a href="#s2">2 · Bối cảnh pháp lý</a>
+    <a href="#s3">3 · Hiểu sản phẩm</a>
+    <a href="#s4">4 · Vì sao BÂY GIỜ</a>
+    <a href="#s5">5 · Phương án bán hàng</a>
+    <a href="#s6">6 · Gặp ai · Nói gì</a>
+    <a href="#s7">7 · Gói &amp; giá</a>
+    <a href="#s8">8 · Xử lý từ chối</a>
+    <a href="#s9">9 · Kiến thức kỹ thuật</a>
+    <a href="#s10">10 · Q&amp;A kỹ thuật</a>
+    <a href="#s11">11 · Checklist tuần này</a>
+  </div>
+</nav>
+
+<!-- ============ 1. TÓM TẮT ============ -->
+<section id="s1">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">1</div>
+      <div>
+        <div class="eyebrow">Đọc 1 phút</div>
+        <h2>Nhớ đúng 5 điều cốt lõi</h2>
+        <p>Nếu chỉ có 60 giây, đây là toàn bộ tinh thần của tài liệu.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rule"><div class="n">1</div><div><h4>Việc của bạn là QUAN HỆ, không phải kỹ thuật</h4><p>Bạn mở cửa và giữ quan hệ với Sở Tư pháp. Toàn bộ kỹ thuật do OSP làm dưới danh nghĩa Viettel. Viettel Tỉnh KHÔNG bỏ chi phí kỹ thuật, KHÔNG tuyển kỹ sư, KHÔNG đầu tư hạ tầng.</p></div></div>
+      <div class="rule"><div class="n">2</div><div><h4>Gặp đúng người</h4><p>Cửa vào là <b>Trưởng phòng Hành chính &amp; Bổ trợ tư pháp</b> của Sở Tư pháp — nơi trực tiếp phụ trách công chứng và tham mưu cho Lãnh đạo Sở.</p></div></div>
+      <div class="rule"><div class="n">3</div><div><h4>Bán cái gì</h4><p>Giúp Sở chuyển dữ liệu công chứng cũ của địa phương lên hệ thống chung của Bộ (CSDLCC tập trung) — <b>đúng chuẩn QĐ 3727, đúng hạn 30/9/2026</b>, hồ sơ pháp lý chặt chẽ.</p></div></div>
+      <div class="rule"><div class="n">4</div><div><h4>Deadline cứng 30/9/2026</h4><p>Công văn 4676/BTP-BTTP (25/6/2026) bắt buộc mọi Sở phải hoàn thành. Qua hạn là mất cơ hội. Tuần này phải gặp Sở.</p></div></div>
+      <div class="rule"><div class="n">5</div><div><h4>Không biết thì đừng chế</h4><p>Câu hỏi kỹ thuật/giá → ghi lại, chuyển OSP trả lời trong 24h. Tuyệt đối không tự hứa tiến độ, không tự đặt số.</p></div></div>
+    </div>
+
+    <div class="key-line">"Quan hệ là của bạn — Kỹ thuật là của OSP — Deadline là 30/9."</div>
+  </div>
+</section>
+
+<!-- ============ 2. BỐI CẢNH PHÁP LÝ ============ -->
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">2</div>
+      <div>
+        <div class="eyebrow">Nền tảng pháp lý</div>
+        <h2>Quyết định 3727/QĐ-BTP &amp; chuỗi văn bản liên quan</h2>
+        <p>Hiểu chuỗi pháp lý để nói chuyện tự tin với Sở — đây là "giấy phép" để mình chào hàng.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card kw-card">
+        <h3>QĐ 3727/QĐ-BTP là gì?</h3>
+        <p>Là <b>Quyết định của Bộ trưởng Bộ Tư pháp ngày 29/12/2025</b> ban hành <b>"Quy định về kỹ thuật, cấu trúc Cơ sở dữ liệu công chứng"</b>. Ký bởi Thứ trưởng Phan Chí Hiếu (KT. Bộ trưởng), có hiệu lực kể từ ngày ký.</p>
+        <p style="margin-top:10px">Đây là văn bản pháp lý <b>đặt nền móng</b>: quy định chuẩn kỹ thuật &amp; cấu trúc dữ liệu để xây dựng, kết nối, chia sẻ CSDL công chứng toàn quốc. Nói cách khác: <b>đây chính là "bản vẽ chuẩn"</b> mà dữ liệu của mọi tỉnh phải khớp vào.</p>
+      </div>
+      <div class="card">
+        <h3>Căn cứ ban hành (nói khi Sở hỏi cơ sở)</h3>
+        <p style="font-size:13.5px">
+        • Luật Công chứng số 46/2024/QH15<br>
+        • Nghị định 104/2025/NĐ-CP (hướng dẫn Luật Công chứng)<br>
+        • Nghị quyết 57-NQ/TW (22/12/2024) về đột phá KHCN, ĐMST, CĐS<br>
+        • Nghị quyết 71/NQ-CP, 193/2025/QH15, 214/NQ-CP<br>
+        • Nghị định 39/2025/NĐ-CP về cơ cấu Bộ Tư pháp<br>
+        • QĐ 2376/QĐ-BTP (20/7/2025) — Kế hoạch xây dựng các CSDL
+        </p>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <b>Văn bản "kích hoạt thị trường" — Công văn 4676/BTP-BTTP (25/6/2026):</b> Bộ Tư pháp BẮT BUỘC các Sở Tư pháp chuyển dữ liệu công chứng địa phương lên CSDLCC tập trung của Bộ. <b>Hạn chót 30/9/2026.</b> Đây là lý do vì sao mọi tỉnh đều cần dịch vụ này — và cần ngay.
+    </div>
+
+    <div class="figure">
+      <div class="eyebrow" style="margin-bottom:10px">Trình tự pháp lý dẫn tới QĐ 3727</div>
+      <div class="tl">
+        <div class="tl-row"><div class="tl-date">19/2/2025</div><div class="tl-body"><h4>NQ 193/2025/QH15</h4><p>Quốc hội cho phép dùng ngân sách TW đầu tư/thuê/vận hành nền tảng số, hệ thống thông tin quy mô quốc gia.</p></div></div>
+        <div class="tl-row"><div class="tl-date">19/6/2025</div><div class="tl-body"><h4>Kế hoạch 02-KH/BCĐTW</h4><p>"Lấy dữ liệu làm trung tâm", nguyên tắc <b>Một hệ thống thống nhất – Một dữ liệu duy nhất – Một dịch vụ liền mạch</b>.</p></div></div>
+        <div class="tl-row"><div class="tl-date">23/7/2025</div><div class="tl-body"><h4>NQ 214/NQ-CP</h4><p>Kế hoạch hành động của Chính phủ: chuẩn hóa CSDL địa phương theo tiêu chí <b>đúng – đủ – sạch – sống – thống nhất – dùng chung</b>.</p></div></div>
+        <div class="tl-row"><div class="tl-date">18/12/2025</div><div class="tl-body"><h4>CV 12501/VPCP-KSTT</h4><p>Văn phòng Chính phủ đồng ý chủ trương xây dựng CSDLCC thống nhất, dùng chung theo đề xuất của Bộ Tư pháp.</p></div></div>
+        <div class="tl-row hot"><div class="tl-date">29/12/2025</div><div class="tl-body"><h4>★ QĐ 3727/QĐ-BTP</h4><p><b>Ban hành Quy định kỹ thuật, cấu trúc CSDL công chứng.</b> Chuẩn dữ liệu chính thức mà mọi tỉnh phải tuân theo.</p></div></div>
+        <div class="tl-row hot"><div class="tl-date">25/6/2026</div><div class="tl-body"><h4>★ CV 4676/BTP-BTTP</h4><p><b>Bắt buộc chuyển đổi dữ liệu — hạn chót 30/9/2026.</b> Súng lệnh cho cả 34 tỉnh.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. HIỂU SẢN PHẨM ============ -->
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">3</div>
+      <div>
+        <div class="eyebrow">Hiểu việc trong 3 phút</div>
+        <h2>Mình đang bán gì — nhìn 1 hình là hiểu</h2>
+        <p>Công chứng là gì · CSDLCC là gì · chuyển đổi dữ liệu là gì.</p>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:24px">
+      <div class="card kw-card">
+        <div class="ico">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="7" y="4" width="22" height="30" rx="3" fill="#FFF1F3" stroke="#EE0033" stroke-width="2"/><line x1="12" y1="12" x2="24" y2="12" stroke="#EE0033" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="18" x2="24" y2="18" stroke="#EE0033" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="24" x2="19" y2="24" stroke="#EE0033" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="30" r="7" fill="#EE0033"/><path d="M25 30l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Công chứng</h3>
+        <p>CCV chứng nhận một hợp đồng/giao dịch là hợp pháp (mua bán, tặng cho, thế chấp BĐS, thừa kế, uỷ quyền…). Thực hiện tại <b>Tổ chức hành nghề công chứng (TCHNCC)</b> — Phòng công chứng (nhà nước) &amp; Văn phòng công chứng (tư nhân). Có công chứng <b>giấy</b> và công chứng <b>điện tử</b>. Cơ quan quản lý ở tỉnh là <b>Sở Tư pháp</b>.</p>
+      </div>
+      <div class="card kw-card">
+        <div class="ico">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><ellipse cx="20" cy="9" rx="13" ry="5" fill="#FFF1F3" stroke="#EE0033" stroke-width="2"/><path d="M7 9v10c0 2.8 5.8 5 13 5s13-2.2 13-5V9" stroke="#EE0033" stroke-width="2"/><path d="M7 19v10c0 2.8 5.8 5 13 5s13-2.2 13-5V19" stroke="#EE0033" stroke-width="2"/></svg>
+        </div>
+        <h3>CSDLCC</h3>
+        <p>Cơ sở dữ liệu công chứng — <b>kho dữ liệu điện tử tập trung</b>: giao dịch đã công chứng, thông tin ngăn chặn/cảnh báo rủi ro, tình trạng giao dịch của tài sản, văn bản công chứng &amp; hồ sơ. Trước đây mỗi tỉnh 1 kho riêng, phần mềm khác nhau (OSP, DTSoft, CMC…). Nay Bộ Tư pháp làm <b>1 kho CHUNG toàn quốc</b>.</p>
+      </div>
+      <div class="card kw-card">
+        <div class="ico">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="4" y="12" width="13" height="16" rx="2" fill="#FFF1F3" stroke="#EE0033" stroke-width="2"/><rect x="23" y="12" width="13" height="16" rx="2" fill="#EE0033"/><path d="M17 20h6" stroke="#EE0033" stroke-width="2"/><path d="M20 17l3 3-3 3" stroke="#EE0033" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 20h6M30 17l3 3-3 3" stroke="#fff" stroke-width="0"/></svg>
+        </div>
+        <h3>Chuyển đổi dữ liệu</h3>
+        <p>Bê toàn bộ dữ liệu từ <b>kho cũ của tỉnh</b> → đổ vào <b>kho chung của Bộ</b> theo đúng chuẩn QĐ 3727. Giống "chuyển nhà": đóng gói đồ, chuyển sang nhà mới, <b>sắp xếp lại theo quy chuẩn mới</b>. <b>Đây chính là dịch vụ mình bán.</b></p>
+      </div>
+    </div>
+
+    <!-- FLOW SVG -->
+    <div class="figure">
+      <svg class="flow-svg" viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto"><path d="M0 0l8 4-8 4z" fill="#EE0033"/></marker>
+          <linearGradient id="redg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE0033"/><stop offset="1" stop-color="#B00027"/></linearGradient>
+        </defs>
+        <!-- Left: local -->
+        <rect x="20" y="60" width="230" height="180" rx="14" fill="#F5F6F8" stroke="#D8DCE3" stroke-width="1.5"/>
+        <text x="135" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#2B2F36">CSDLCC ĐỊA PHƯƠNG</text>
+        <text x="135" y="106" text-anchor="middle" font-size="11.5" fill="#5A6472">(hiện tại · mỗi tỉnh khác nhau)</text>
+        <rect x="42" y="120" width="186" height="30" rx="6" fill="#fff" stroke="#EE0033"/><text x="135" y="140" text-anchor="middle" font-size="12.5" fill="#1A1A1A">Hệ thống cũ 1 · OSP</text>
+        <rect x="42" y="156" width="186" height="30" rx="6" fill="#fff" stroke="#EE0033"/><text x="135" y="176" text-anchor="middle" font-size="12.5" fill="#1A1A1A">Hệ thống cũ 2 · DTSoft</text>
+        <rect x="42" y="192" width="186" height="30" rx="6" fill="#fff" stroke="#EE0033"/><text x="135" y="212" text-anchor="middle" font-size="12.5" fill="#1A1A1A">Hệ thống cũ 3 · CMC…</text>
+        <!-- Middle: tool -->
+        <rect x="365" y="60" width="230" height="180" rx="14" fill="#FFF1F3" stroke="#EE0033" stroke-width="1.5"/>
+        <text x="480" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#C4001F">CÔNG CỤ CHUYỂN ĐỔI</text>
+        <text x="480" y="106" text-anchor="middle" font-size="11.5" fill="#B00027">(OSP làm dưới tên Viettel)</text>
+        <rect x="387" y="120" width="186" height="30" rx="6" fill="#fff" stroke="#EE0033"/><text x="480" y="140" text-anchor="middle" font-size="12" fill="#1A1A1A">1 · Trích xuất dữ liệu gốc</text>
+        <rect x="387" y="156" width="186" height="30" rx="6" fill="#fff" stroke="#EE0033"/><text x="480" y="176" text-anchor="middle" font-size="12" fill="#1A1A1A">2 · Ánh xạ theo chuẩn 3727</text>
+        <rect x="387" y="192" width="186" height="30" rx="6" fill="#fff" stroke="#EE0033"/><text x="480" y="212" text-anchor="middle" font-size="12" fill="#1A1A1A">3 · Chuẩn hoá + kiểm thử</text>
+        <!-- Right: central -->
+        <rect x="710" y="60" width="230" height="180" rx="14" fill="url(#redg)"/>
+        <text x="825" y="120" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">CSDLCC BỘ TƯ PHÁP</text>
+        <text x="825" y="142" text-anchor="middle" font-size="12" fill="#FFD8DF">(tập trung)</text>
+        <text x="825" y="172" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">1 KHO CHUNG</text>
+        <text x="825" y="192" text-anchor="middle" font-size="13" fill="#fff">toàn quốc</text>
+        <!-- arrows -->
+        <line x1="252" y1="150" x2="360" y2="150" stroke="#EE0033" stroke-width="2.5" marker-end="url(#arr)"/>
+        <line x1="597" y1="150" x2="705" y2="150" stroke="#EE0033" stroke-width="2.5" marker-end="url(#arr)"/>
+        <text x="480" y="270" text-anchor="middle" font-size="12.5" font-style="italic" fill="#5A6472">"Chuyển nhà + sắp xếp lại theo chuẩn mới" — dữ liệu cũ của tỉnh → qua công cụ OSP → lên kho chung của Bộ.</text>
+      </svg>
+      <div class="figcap">Sơ đồ luồng chuyển đổi — bạn KHÔNG làm kỹ thuật, bạn lo phần Quan hệ · Remote · Bàn giao dữ liệu · Xác nhận.</div>
+    </div>
+
+    <div class="callout">
+      <b>Vị thế OSP (điểm bán mạnh nhất):</b> 15 năm chuyên phần mềm công chứng, 500+ TCHNCC dùng hằng ngày, <b>17 tỉnh</b> đang dùng CSDLCC do OSP xây dựng — nhiều nhất cả nước. OSP vừa hiểu "cổng nhận" của Bộ (chuẩn QĐ 3727), vừa nắm "kho nguồn" của địa phương → ở vị trí thuận nhất thị trường. Đã hợp nhất dữ liệu 2 tỉnh sau sáp nhập: Hà Giang (DTSoft) → Tuyên Quang.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. VÌ SAO BÂY GIỜ ============ -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">4</div>
+      <div>
+        <div class="eyebrow">Thời điểm vàng</div>
+        <h2>Vì sao BÂY GIỜ là cơ hội — ai đến trước thì thắng</h2>
+        <p>34 tỉnh · 1 lần · KHÔNG lặp lại. Cả nước cùng chạy trong ~6 tuần cao điểm.</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="color:var(--vt-red-dark)">Sở KHÔNG tự làm được</h3>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#EDEFF3;color:var(--vt-grey)">✕</div><div><p>Không có đội kỹ thuật chuyên xử lý dữ liệu</p></div></div>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#EDEFF3;color:var(--vt-grey)">✕</div><div><p>Không có công cụ ánh xạ theo chuẩn của Bộ</p></div></div>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#EDEFF3;color:var(--vt-grey)">✕</div><div><p>Sau sáp nhập, mỗi tỉnh 2–3 hệ thống cũ khác nhau, không liên thông</p></div></div>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#EDEFF3;color:var(--vt-grey)">✕</div><div><p>Không đủ thời gian đấu thầu thông thường → <b>buộc phải thuê dịch vụ bên ngoài.</b></p></div></div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--vt-green)">
+        <h3 style="color:var(--vt-green)">Ai đến trước thì thắng</h3>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#E9F8F1;color:var(--vt-green)">✓</div><div><p>Đến đúng lúc (tháng 7–8), có giải pháp sẵn, có hồ sơ mẫu</p></div></div>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#E9F8F1;color:var(--vt-green)">✓</div><div><p>Hồ sơ OSP soạn sẵn + chào hàng cạnh tranh → ký nhanh trong ~3–4 tuần</p></div></div>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#E9F8F1;color:var(--vt-green)">✓</div><div><p>OSP đã làm sẵn công cụ + đã hợp nhất dữ liệu 2 tỉnh sau sáp nhập</p></div></div>
+        <div class="rule" style="padding:10px 0"><div class="n" style="background:#E9F8F1;color:var(--vt-green)">✓</div><div><p><b>Viettel Tỉnh chỉ cần vào sớm và giữ quan hệ.</b></p></div></div>
+      </div>
+    </div>
+
+    <div class="figure" style="margin-top:24px">
+      <div class="eyebrow" style="margin-bottom:12px">Lộ trình Bộ Tư pháp giao địa phương (CV 4676) — chặng nào cũng có tiền, chặng 2 GẤP nhất</div>
+      <div class="grid g4">
+        <div class="pillar"><div class="big" style="font-size:15px">01/7–14/8/2026</div><h4>Chuẩn bị hồ sơ giấy → điện tử</h4><p>Sở + TCHNCC hoàn thành hồ sơ điện tử (Điều 59 NĐ 104/2025). Thời gian VÀNG để chốt hợp đồng.</p></div>
+        <div class="pillar" style="border:2px solid var(--vt-red);background:var(--vt-soft)"><div class="big">15/8–30/9</div><h4>HOÀN THÀNH CHUYỂN ĐỔI</h4><p>Toàn bộ dữ liệu hiện có → CSDLCC tập trung. ĐÂY là phần Viettel–OSP làm TRƯỚC.</p></div>
+        <div class="pillar"><div class="big" style="font-size:15px">Quý IV/2026</div><h4>Số hoá hồ sơ 2020–6/2025</h4><p>Scan + nhập liệu, nằm CÙNG GÓI 2026, làm theo đợt, thanh toán theo tiến độ.</p></div>
+        <div class="pillar"><div class="big" style="font-size:15px">Năm 2027</div><h4>Số hoá hồ sơ ≤ 2019</h4><p>Khối lượng lớn nhất — lập nhiệm vụ riêng, ngân sách 2027. Giới thiệu trước để tỉnh có kế hoạch.</p></div>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <b>Đếm ngược:</b> Trừ 5–7 tuần thủ tục (chủ trương → vốn → chào hàng cạnh tranh → ký), chỉ còn <b>4–6 tuần làm kỹ thuật</b>. Chậm 1 tuần ở khâu quan hệ = mất ~25% quỹ thời gian kỹ thuật. → <b>Tuần NÀY phải gặp Sở.</b>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PHƯƠNG ÁN BÁN HÀNG ============ -->
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">5</div>
+      <div>
+        <div class="eyebrow">Cách tiếp cận bán hàng</div>
+        <h2>7 bước triển khai 1 tỉnh (6–9 tuần)</h2>
+        <p>Rõ ai làm gì, gặp ai, ra kết quả gì ở mỗi bước. Bước 1–4 là phần của BẠN, bước 5–7 OSP làm bạn hỗ trợ.</p>
+      </div>
+    </div>
+
+    <div class="phase-tag phase-a">GIAI ĐOẠN A · XÚC TIẾN &amp; THỦ TỤC · VIETTEL TỈNH CHỦ TRÌ · TUẦN 1–5</div>
+
+    <div class="step">
+      <div class="badge"><small>BƯỚC</small><b>1</b></div>
+      <div class="content">
+        <h4>Tiếp cận Sở <span style="color:var(--vt-grey);font-weight:500;font-size:13px">· Tuần 1–2</span></h4>
+        <div class="meta"><span class="chip who">Gặp: Trưởng phòng HC &amp; Bổ trợ tư pháp</span><span class="chip out">Kết quả: Sở đồng ý cho khảo sát hiện trạng</span></div>
+        <ul>
+          <li>Gọi + đặt lịch gặp Trưởng phòng HC&amp;BTTP (theo danh sách OSP gửi kèm).</li>
+          <li>Trao bộ salekit (báo cáo đề xuất mẫu + dự toán + hồ sơ năng lực).</li>
+          <li>Xin <b>khảo sát hiện trạng MIỄN PHÍ</b> để làm căn cứ dự toán chính xác.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge"><small>BƯỚC</small><b>2</b></div>
+      <div class="content">
+        <h4>Trình UBND xin vốn <span style="color:var(--vt-grey);font-weight:500;font-size:13px">· Tuần 2–3</span></h4>
+        <div class="meta"><span class="chip who">Ký: Lãnh đạo Sở</span><span class="chip out">Kết quả: UBND bố trí / duyệt kinh phí</span></div>
+        <ul>
+          <li>Đưa Sở báo cáo đề xuất + dự toán (OSP soạn sẵn).</li>
+          <li>Hỗ trợ Sở hoàn thiện tờ trình gửi UBND (tham mưu: Sở Tài chính + Sở KHCN).</li>
+          <li>Câu chốt: <b>"Bộ hồ sơ này Sở dùng luôn để trình UBND, không phải soạn lại."</b></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge"><small>BƯỚC</small><b>3</b></div>
+      <div class="content">
+        <h4>Đấu thầu / chọn nhà thầu <span style="color:var(--vt-grey);font-weight:500;font-size:13px">· Tuần 3–4</span></h4>
+        <div class="meta"><span class="chip who">Gặp: Lãnh đạo Sở + Phòng chuyên môn</span><span class="chip out">Kết quả: Chọn được Viettel làm nhà thầu</span></div>
+        <ul>
+          <li>Gói thầu chính là phần <b>CHUYỂN ĐỔI DỮ LIỆU</b> (khảo sát + build công cụ).</li>
+          <li>Dưới 500 triệu → chỉ định thầu rút gọn (~1–2 tuần).</li>
+          <li>Trên 500 triệu → chào hàng cạnh tranh (CHCT) hoặc đấu thầu rộng rãi (~3–4 tuần).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge"><small>BƯỚC</small><b>4</b></div>
+      <div class="content">
+        <h4>Ký hợp đồng <span style="color:var(--vt-grey);font-weight:500;font-size:13px">· Tuần 4–5</span></h4>
+        <div class="meta"><span class="chip who">Ký: Lãnh đạo Sở + Viettel</span><span class="chip out">Kết quả: Hợp đồng được ký</span></div>
+        <ul>
+          <li>Nộp hồ sơ năng lực Viettel.</li>
+          <li>Ký HĐ Sở–Viettel và HĐ thầu phụ Viettel–OSP.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase-tag phase-b">GIAI ĐOẠN B · TRIỂN KHAI KỸ THUẬT · OSP LÀM DƯỚI TÊN VIETTEL · TUẦN 5–9</div>
+
+    <div class="step">
+      <div class="badge" style="background:var(--vt-green)"><small>BƯỚC</small><b>5</b></div>
+      <div class="content">
+        <h4>Chuyển đổi dữ liệu <span style="color:var(--vt-grey);font-weight:500;font-size:13px">· Tuần 5–7</span></h4>
+        <div class="meta"><span class="chip">OSP: Khảo sát hệ thống cũ, lấy dữ liệu gốc, viết công cụ chuyển đổi theo QĐ 3727</span></div>
+        <ul>
+          <li><b>Việc của bạn:</b> Mở đường vào Sở. TẠO PHIÊN REMOTE (TeamViewer/UltraViewer/VPN) vào máy chủ Sở để OSP lấy dữ liệu gốc từ xa — không phải chờ OSP đến tỉnh.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge" style="background:var(--vt-green)"><small>BƯỚC</small><b>6</b></div>
+      <div class="content">
+        <h4>Xác nhận dữ liệu trên phần mềm Bộ <span style="color:var(--vt-grey);font-weight:500;font-size:13px">· Tuần 7–8</span></h4>
+        <div class="meta"><span class="chip">OSP: Đẩy dữ liệu lên phần mềm Bộ; Sở &amp; CCV rà soát đúng/sai</span></div>
+        <ul><li><b>Việc của bạn:</b> Đốc thúc Sở / công chứng viên rà soát và xác nhận đúng hạn.</li></ul>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="badge" style="background:var(--vt-green)"><small>BƯỚC</small><b>7</b></div>
+      <div class="content">
+        <h4>Nghiệm thu + quyết toán <span style="color:var(--vt-grey);font-weight:500;font-size:13px">· Tuần 8–9</span></h4>
+        <div class="meta"><span class="chip">OSP: Hoàn tất chuyển đổi, nghiệm thu 1 lần, bàn giao biên bản</span></div>
+        <ul><li><b>Việc của bạn:</b> Làm thủ tục nghiệm thu, thanh &amp; quyết toán hợp đồng với Sở.</li></ul>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <b>MẸO rút ngắn thời gian:</b> Ngay khi Sở chốt chọn Viettel — xin Sở BÀN GIAO DỮ LIỆU SỚM cho OSP nghiên cứu, không đợi ký hợp đồng xong mới làm. Xuyên suốt B5–B7 bạn KHÔNG cần hiểu kỹ thuật: giữ quan hệ, mở cửa, thúc tiến độ, bắc cầu remote giữa máy Sở ↔ OSP.
+    </div>
+
+    <div class="figure" style="margin-top:8px">
+      <div class="eyebrow" style="margin-bottom:10px">Phân vai 3 bên — ai làm gì</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Viettel Tỉnh (BẠN)</th><th>OSP</th><th>TT SMEs Viettel Telecom</th></tr></thead>
+          <tbody>
+            <tr><td>Đầu mối QUAN HỆ với Sở — tiếp cận, xúc tiến, kéo dự án về</td><td>Làm 100% kỹ thuật dưới danh nghĩa Viettel</td><td>Điều phối chung 34 tỉnh</td></tr>
+            <tr><td>Đứng tên thầu, ký hợp đồng với Sở</td><td>Khảo sát, chuyển đổi, hỗ trợ Sở &amp; CCV</td><td>Cấp bộ salekit + hồ sơ mẫu, dự toán</td></tr>
+            <tr class="hl-row"><td><b>KHÔNG làm kỹ thuật, KHÔNG bỏ tiền đầu tư</b></td><td><b>Đảm bảo nhân sự kỹ thuật + chăm sóc khách hàng</b></td><td>Cử 1 đầu mối điều phối, theo dõi tiến độ</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. GẶP AI NÓI GÌ ============ -->
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">6</div>
+      <div>
+        <div class="eyebrow">Gặp ai · Nói gì</div>
+        <h2>Đúng người ở Sở Tư pháp &amp; kịch bản buổi gặp đầu</h2>
+        <p>Cửa vào duy nhất, và 3 phút để lại ấn tượng đúng.</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-bottom:24px">
+      <table>
+        <thead><tr><th>Vai trò</th><th>Là ai</th><th>Bạn làm gì</th></tr></thead>
+        <tbody>
+          <tr class="hl-row"><td><b>CỬA VÀO (gặp đầu tiên)</b></td><td><b>Trưởng phòng Hành chính &amp; Bổ trợ tư pháp</b></td><td>Đặt lịch gặp, trình bày, trao bộ salekit, xin khảo sát</td></tr>
+          <tr><td>Người duyệt chủ trương</td><td>Lãnh đạo Sở (Giám đốc / Phó GĐ phụ trách)</td><td>Xin gặp thông qua Trưởng phòng</td></tr>
+          <tr><td>Người duyệt kinh phí</td><td>UBND tỉnh duyệt · tham mưu: Sở Tài chính + Sở KHCN</td><td>Sở trình — mình hỗ trợ hồ sơ, dự toán</td></tr>
+          <tr><td>Cấp làm kỹ thuật</td><td>Tổ chức hành nghề công chứng (TCHNCC) + công chứng viên</td><td>OSP làm việc trực tiếp ở bước sau</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <b>Vì sao là phòng này?</b> Phòng Hành chính &amp; Bổ trợ tư pháp là nơi <b>trực tiếp phụ trách công chứng và CSDLCC</b> của Sở — họ hiểu việc, và là người tham mưu cho Lãnh đạo Sở duyệt. Danh sách tên + số điện thoại cán bộ cụ thể của từng tỉnh: OSP gửi riêng kèm salekit. Nhận được rồi mới đặt lịch.
+    </div>
+
+    <div class="script">
+      <h3>Kịch bản buổi gặp đầu tiên — 3 nhịp</h3>
+      <div class="bubble you">
+        <div class="who">Nhịp 1 · Mở đầu (30 giây)</div>
+        <p>"Theo Công văn 4676, Sở phải chuyển dữ liệu công chứng lên hệ thống của Bộ trước 30/9. Viettel có giải pháp trọn gói giúp Sở làm ĐÚNG HẠN, ĐÚNG CHUẨN, hồ sơ pháp lý chặt chẽ."</p>
+      </div>
+      <div class="bubble you">
+        <div class="who">Nhịp 2 · Trao bộ hồ sơ (salekit)</div>
+        <p>Báo cáo đề xuất mẫu + dự toán + hồ sơ năng lực. Nói rõ: "Bộ hồ sơ này Sở dùng luôn để trình UBND, không phải soạn lại."</p>
+      </div>
+      <div class="bubble you">
+        <div class="who">Nhịp 3 · Chốt bước tiếp theo</div>
+        <p>Xin cho KHẢO SÁT HIỆN TRẠNG MIỄN PHÍ để làm căn cứ dự toán chính xác. Hẹn ngày khảo sát + đầu mối phía Sở.</p>
+      </div>
+      <div class="bubble key">
+        <div class="who">Từ khóa chốt hạ</div>
+        <p><b>"Đúng hạn — Đúng chuẩn — Miễn phí khảo sát."</b></p>
+      </div>
+      <div class="bubble">
+        <div class="who">⚠ Nguyên tắc an toàn</div>
+        <p>Câu hỏi kỹ thuật hay giá chi tiết → GHI LẠI, hẹn OSP trả lời trong 24h. Tuyệt đối không tự chế số, không tự cam kết tiến độ kỹ thuật.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. GÓI & GIÁ ============ -->
+<section id="s7">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">7</div>
+      <div>
+        <div class="eyebrow">Sản phẩm &amp; dự toán</div>
+        <h2>Mình bán dịch vụ gì — Gói 2026 &amp; Gói 2027</h2>
+        <p>Chào MỘT GÓI 2026 (chuyển đổi + số hoá) — Sở xin ngân sách một lần.</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Gói</th><th>Là gì (nói đơn giản)</th><th>Khi nào chào</th><th>Giá tham chiếu/tỉnh</th></tr></thead>
+        <tbody>
+          <tr class="hl-row"><td><b>GÓI 2026 (MỘT gói)</b><br>Chuyển đổi + Số hoá 2020–2025</td><td>Đưa dữ liệu SỐ có sẵn lên hệ thống Bộ (làm TRƯỚC — xong trước 30/9) + scan/nhập hồ sơ GIẤY 2020–2025 theo ngân sách tỉnh (làm theo đợt, thanh toán theo tiến độ)</td><td>LUÔN chào — tỉnh nào cũng cần; xin ngân sách MỘT lần</td><td><b>~0,65 tỷ</b> (chỉ chuyển đổi)<br><b>2–7 tỷ</b> (kèm số hoá) · giữ ≤10 tỷ</td></tr>
+          <tr><td><b>GÓI 2027</b><br>Số hoá hồ sơ ≤ 2019</td><td>Scan + nhập hồ sơ giấy cũ còn lại — khối lượng lớn nhất</td><td>Giới thiệu trước, chốt sau — dùng ngân sách 2027</td><td>1,5 – 8 tỷ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout green">
+      <b>Chỉ cần nhớ:</b> chào MỘT GÓI 2026 (chuyển đổi + số hoá) — Sở xin ngân sách một lần, đỡ làm hồ sơ hai vòng; phần chuyển đổi cam kết xong trước 30/9. Hồ sơ ≤2019 để gói 2027.
+    </div>
+
+    <div class="grid g2" style="margin-top:22px">
+      <div class="card">
+        <h3>Cấu phần phần CHUYỂN ĐỔI (OSP làm hết)</h3>
+        <ul style="margin:0;padding-left:18px;color:var(--vt-slate);font-size:14.5px">
+          <li>Khảo sát hệ thống cũ</li>
+          <li>Viết công cụ chuyển đổi theo chuẩn</li>
+          <li>Đẩy dữ liệu lên hệ thống Bộ</li>
+          <li>Sở/công chứng viên rà soát xác nhận</li>
+          <li>Nghiệm thu</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Phần SỐ HOÁ</h3>
+        <p>Scan + nhập theo đợt, nghiệm thu từng đợt. Khối lượng chia theo mốc thời gian hồ sơ (2020–2025 vào gói 2026; ≤2019 sang gói 2027) để phù hợp ngân sách từng năm của tỉnh.</p>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <b>Lưu ý về giá:</b> Các con số trên là <b>giá tham chiếu để định hướng</b>, không phải báo giá cam kết. Dự toán chính thức từng tỉnh do OSP lập sau khảo sát hiện trạng. Đầu mối tuyệt đối không tự chốt giá với Sở.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. XỬ LÝ TỪ CHỐI ============ -->
+<section id="s8">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">8</div>
+      <div>
+        <div class="eyebrow">Bán hàng thực chiến</div>
+        <h2>Xử lý phản đối thường gặp</h2>
+        <p>Khi Sở lăn tăn — trả lời ngắn gọn, đúng trọng tâm, không sa đà kỹ thuật.</p>
+      </div>
+    </div>
+
+    <div class="qa"><div class="q"><span class="qm">"</span>Sở tự làm được, hoặc để nhà cung cấp cũ làm.</div>
+      <div class="a">Ghi nhận. Nhưng Sở không có đội kỹ thuật xử lý dữ liệu và <b>không có công cụ ánh xạ theo chuẩn QĐ 3727</b> của Bộ. Sau sáp nhập tỉnh còn 2–3 hệ thống cũ khác nhau, không liên thông. Viettel–OSP đã có sẵn công cụ và đã hợp nhất thành công dữ liệu 2 tỉnh (Hà Giang → Tuyên Quang) — vào là chạy, kịp 30/9.</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">"</span>Chưa có ngân sách / phải chờ.</div>
+      <div class="a">Đó là lý do mình chào <b>MỘT gói 2026</b> để Sở xin ngân sách một lần. NQ 193/2025/QH15 và NQ 214/NQ-CP đã cho phép dùng ngân sách cho hạng mục này. Mình hỗ trợ soạn sẵn tờ trình + dự toán để Sở trình UBND — không phải làm lại từ đầu. Càng chờ càng sát 30/9.</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">"</span>Sao phải là Viettel?</div>
+      <div class="a">Viettel đứng tên, hạ tầng &amp; pháp lý vững; phần kỹ thuật do OSP — 15 năm chuyên công chứng, 500+ TCHNCC dùng hằng ngày, 17 tỉnh đang chạy CSDLCC của OSP, nhiều nhất cả nước. Vừa hiểu chuẩn "cổng nhận" của Bộ, vừa nắm kho dữ liệu địa phương.</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">"</span>Dữ liệu của tỉnh nhạy cảm, chuyển đi có an toàn không?</div>
+      <div class="a">Chuyển đổi làm theo chuẩn của Bộ, dữ liệu đổ về <b>CSDLCC tập trung do Bộ Tư pháp quản lý</b>, tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân, mã hoá, phân quyền, lưu vết truy cập. Việc lấy dữ liệu gốc thực hiện qua phiên remote có kiểm soát tại máy chủ Sở. <i>(Chi tiết kỹ thuật hơn → ghi lại, chuyển OSP.)</i></div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">"</span>Làm có kịp 30/9 không?</div>
+      <div class="a">Phần chuyển đổi dữ liệu số cam kết xong trước 30/9 — chỉ ~4–6 tuần kỹ thuật nếu chốt sớm. Bí quyết: xin bàn giao dữ liệu sớm cho OSP nghiên cứu ngay khi Sở chọn Viettel, không đợi ký xong. Vì vậy tuần này cần gặp Sở.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. KIẾN THỨC KỸ THUẬT ============ -->
+<section id="s9">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">9</div>
+      <div>
+        <div class="eyebrow">Kiến thức kỹ thuật sơ bộ</div>
+        <h2>Cấu trúc &amp; kiến trúc CSDLCC theo QĐ 3727</h2>
+        <p>Để bạn "nói được" khi Sở/CCV hỏi sâu. Không cần thuộc lòng — hiểu bức tranh lớn, chi tiết chuyển OSP.</p>
+      </div>
+    </div>
+
+    <h3 style="margin-bottom:6px">A. 7 nhóm thông tin của CSDLCC (cấu trúc dữ liệu chuẩn)</h3>
+    <p style="color:var(--vt-grey);margin:0 0 16px;font-size:14.5px">Theo Phụ lục QĐ 3727, dữ liệu công chứng gồm 7 nhóm, ký hiệu A→G. Mỗi thuộc tính có Cấu trúc (S) hoặc Kiểu (T), số lượng (0..1, 1..1, 0..n, 1..n) và tham chiếu quy chuẩn.</p>
+
+    <div class="dg"><div class="code">A</div><div>
+      <h4>Nhóm thông tin giao dịch công chứng</h4>
+      <p>8 thực thể (A1–A8) bao phủ toàn diện một giao dịch công chứng.</p>
+      <div class="ent"><code>A1 GiaoDichCongChung</code><code>A2 CóThờiHạn</code><code>A3 ThếChấp</code><code>A4 CôngChứngGiấy</code><code>A5 CôngChứngĐiệnTử</code><code>A6 VănBảnCCĐiệnTử</code><code>A7 BênLiênQuan</code><code>A8 LịchSửCậpNhật</code></div>
+      <div class="ent" style="margin-top:6px">Trường lõi A1: MaDDGiaoDich, LoaiGiaoDich, NgayCongChung, SoCongChung (không trùng trong 1 năm/1 TCHNCC), BenLienQuan, TaiSanGiaoDich, CongChungVien, ToChucCongChung… Ghi nhận cả công chứng <b>giấy</b> và <b>điện tử</b> (chọn 1 trong 2).</div>
+    </div></div>
+
+    <div class="dg"><div class="code">B</div><div>
+      <h4>Nhóm thông tin ngăn chặn / cảnh báo rủi ro</h4>
+      <p>4 thực thể mô tả văn bản ngăn chặn, cảnh báo, giải toả và đối tượng bị ngăn chặn.</p>
+      <div class="ent"><code>B1 ThôngTinNgănChặn</code><code>B2 CảnhBáoRủiRo</code><code>B3 GiảiToả</code><code>B4 ĐốiTượngBịNgănChặn</code></div>
+      <div class="ent" style="margin-top:6px">B4 TrangThai: 0 = Ngăn chặn, 1 = Giải toả. Đối tượng có thể là Tài sản, Cá nhân (E1) hoặc Tổ chức (E2).</div>
+    </div></div>
+
+    <div class="dg"><div class="code">C</div><div>
+      <h4>Nhóm thông tin tổ chức hành nghề công chứng (TCHNCC)</h4>
+      <p>16 trường mô tả TCHNCC, chuẩn theo QCVN 09:2025/BCA.</p>
+      <div class="ent"><code>MaDDTCHNCC</code><code>TenToChucTiengViet</code><code>MaSoThue</code><code>DiaChiTruSo</code><code>HinhThucToChuc (1 VP/2 Sự nghiệp/3 Doanh nghiệp)</code><code>TrangThai</code></div>
+    </div></div>
+
+    <div class="dg"><div class="code">D</div><div>
+      <h4>Nhóm thông tin công chứng viên (CCV)</h4>
+      <p>2 thực thể: thông tin CCV (D1) + thẻ hành nghề (D2).</p>
+      <div class="ent"><code>D1 CongChungVien</code><code>D2 TheCongChungVien</code><code>MaDDCCV</code><code>SoQDBoNhiem</code><code>TrangThai hành nghề</code><code>SoThe (theo QCVN 09:2025/BCA)</code></div>
+    </div></div>
+
+    <div class="dg"><div class="code">E</div><div>
+      <h4>Nhóm thông tin cá nhân / tổ chức</h4>
+      <p>2 thực thể tham gia giao dịch — chuẩn QCVN 09:2025/BCA.</p>
+      <div class="ent"><code>E1 CaNhan</code><code>E2 ToChuc</code><code>HoVaTen</code><code>LoaiGiayToNhanThan</code><code>SoGiayTo</code><code>DiaChi</code><code>NguoiDaiDien (với tổ chức)</code></div>
+    </div></div>
+
+    <div class="dg"><div class="code">F</div><div>
+      <h4>Nhóm thông tin tài sản</h4>
+      <p>Thông tin chung + chủ sở hữu + chi tiết <b>10 loại tài sản</b>.</p>
+      <div class="ent"><code>F2 Quyền sử dụng đất</code><code>F3 TS gắn liền với đất</code><code>F4 HĐ mua bán BĐS</code><code>F5 Xe 4 bánh</code><code>F6 Xe mô tô/gắn máy</code><code>F7 Tàu biển</code><code>F8 PT thuỷ nội địa</code><code>F9 Tàu cá</code><code>F10 Tàu bay</code><code>F11 TS khác</code><code>F12 GiấyChứngNhận</code><code>F13 ChủSởHữu</code></div>
+      <div class="ent" style="margin-top:6px">Tham chiếu chéo: đất theo TT 09/2024/TT-BTNMT; xe/tàu theo QCVN 09:2025/BCA.</div>
+    </div></div>
+
+    <div class="dg"><div class="code">G</div><div>
+      <h4>Nhóm thông tin địa điểm</h4>
+      <p>Kết hợp QCVN 09:2025/BCA với danh mục &amp; mã đơn vị hành chính theo QĐ 19/2025/QĐ-TTg — <b>xử lý cả địa chỉ cũ và địa chỉ mới sau sáp nhập từ 01/7/2025</b>.</p>
+      <div class="ent"><code>DiaChiChiTietMoi</code><code>TinhTPMoi</code><code>PhuongXaMoi</code><code>TinhTP/QuanHuyen/PhuongXa (cũ)</code></div>
+    </div></div>
+
+    <div class="callout">
+      <b>Điểm mấu chốt để nói với Sở:</b> QĐ 3727 yêu cầu dữ liệu <b>có cấu trúc phân cấp chặt chẽ</b> và <b>chuẩn hoá theo mã định danh/danh mục dùng chung quốc gia</b> (QCVN 09:2025/BCA, mã ĐVHC theo QĐ 19/2025). Dữ liệu cũ của tỉnh thường nhập tự do, rời rạc → phải <b>ánh xạ (mapping) &amp; chuẩn hoá lại</b> — đây chính là phần khó mà công cụ của OSP giải quyết.
+    </div>
+
+    <h3 style="margin:30px 0 10px">B. Kiến trúc hệ thống — mô hình 6 lớp (Domain-Driven Design)</h3>
+    <div class="figure">
+      <svg class="flow-svg" viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EE0033"/><stop offset="1" stop-color="#B00027"/></linearGradient></defs>
+        <!-- layer 6 top -->
+        <rect x="30" y="20" width="900" height="44" rx="9" fill="#FFF1F3" stroke="#EE0033" stroke-width="1.5"/>
+        <text x="48" y="41" font-size="13" font-weight="700" fill="#C4001F">LỚP 6 · Phần mềm chuyển đổi CSDLCC địa phương</text>
+        <text x="48" y="57" font-size="11.5" fill="#5A6472">Tiếp nhận – rà soát – cảnh báo – xác nhận dữ liệu công chứng sau chuyển đổi  ← ĐÂY LÀ NƠI DỊCH VỤ MÌNH CHẠY</text>
+        <!-- layer 5 -->
+        <rect x="30" y="74" width="900" height="44" rx="9" fill="#F5F6F8" stroke="#D8DCE3"/>
+        <text x="48" y="95" font-size="13" font-weight="700" fill="#2B2F36">LỚP 5 · Phần mềm quản lý CSDL tập trung</text>
+        <text x="48" y="111" font-size="11.5" fill="#5A6472">Người dùng Bộ TP / Sở TP / tổ chức tiếp cận thông tin ngăn chặn · quản lý giao dịch, ngăn chặn, báo cáo</text>
+        <!-- layer 4 -->
+        <rect x="30" y="128" width="900" height="44" rx="9" fill="#F5F6F8" stroke="#D8DCE3"/>
+        <text x="48" y="149" font-size="13" font-weight="700" fill="#2B2F36">LỚP 4 · Tích hợp liên thông với hệ thống khác</text>
+        <text x="48" y="165" font-size="11.5" fill="#5A6472">Kênh nhà nước (CSDL dân cư, đất đai, DN, thuế, toà án…) qua LGSP/NDXP · Kênh ngoài nhà nước qua Cổng tích hợp</text>
+        <!-- layer 3 -->
+        <rect x="30" y="182" width="900" height="44" rx="9" fill="url(#rg2)"/>
+        <text x="48" y="203" font-size="13" font-weight="700" fill="#fff">LỚP 3 · CSDL Công chứng tập trung  ★ KHO CHUNG</text>
+        <text x="48" y="219" font-size="11.5" fill="#FFD8DF">Hồ sơ công chứng · TCHNCC · CCV · tài sản · ngăn chặn/giải toả · bản chính điện tử</text>
+        <!-- layer 2 -->
+        <rect x="30" y="236" width="900" height="44" rx="9" fill="#F5F6F8" stroke="#D8DCE3"/>
+        <text x="48" y="257" font-size="13" font-weight="700" fill="#2B2F36">LỚP 2 · Cổng tích hợp dữ liệu &amp; dịch vụ dùng chung</text>
+        <text x="48" y="273" font-size="11.5" fill="#5A6472">API kết nối an toàn · truyền file lớn · chữ ký số · dấu thời gian điện tử · chuẩn hoá giao thức/định dạng</text>
+        <!-- layer 1 -->
+        <rect x="30" y="290" width="900" height="44" rx="9" fill="#F5F6F8" stroke="#D8DCE3"/>
+        <text x="48" y="311" font-size="13" font-weight="700" fill="#2B2F36">LỚP 1 · Phần mềm nền tảng công chứng</text>
+        <text x="48" y="327" font-size="11.5" fill="#5A6472">Phần mềm nghiệp vụ tại TCHNCC (nhiều nhà cung cấp) — không thuộc phạm vi đầu tư CSDLCC nhưng phải kết nối chuẩn</text>
+      </svg>
+      <div class="figcap">CSDLCC vận hành trên hạ tầng Cloud dùng chung của Bộ Tư pháp; hệ thống đạt cấp độ 3 an toàn thông tin trở lên để kết nối CSDL quốc gia về dân cư.</div>
+    </div>
+
+    <h3 style="margin:30px 0 10px">C. Quy trình chuyển đổi kỹ thuật — OSP làm 3 bước</h3>
+    <div class="grid g3">
+      <div class="card kw-card"><h3>1 · Trích xuất (Extract)</h3><p>Khảo sát hệ thống cũ, kết nối máy chủ Sở qua phiên remote, lấy dữ liệu gốc từ CSDL địa phương (thường MySQL, cấu trúc mỗi tỉnh khác nhau).</p></div>
+      <div class="card kw-card"><h3>2 · Ánh xạ (Map/Transform)</h3><p>Chuyển từng trường dữ liệu cũ sang đúng thực thể/thuộc tính chuẩn A→G của QĐ 3727; chuẩn hoá danh mục theo mã định danh, QCVN 09:2025/BCA, mã ĐVHC mới.</p></div>
+      <div class="card kw-card"><h3>3 · Chuẩn hoá + kiểm thử (Load/Validate)</h3><p>Làm sạch dữ liệu, kiểm thử trên môi trường Sandbox, đẩy lên phần mềm Bộ; Sở &amp; CCV rà soát xác nhận đúng/sai; nghiệm thu 1 lần.</p></div>
+    </div>
+
+    <div class="callout amber">
+      <b>Thực tế hiện trạng (dẫn chứng từ Sở Tư pháp Hà Nội):</b> Hệ thống CSDLCC địa phương (UCHI) vận hành từ 2011 trên nền công nghệ cũ — <span class="mono">Java 6 · Spring Boot/Hibernate · MySQL 5.5.62 · Tomcat 6 · Windows</span>. Riêng Hà Nội đã có <b>26.011 thông tin ngăn chặn</b> và <b>7.687.422 giao dịch đã công chứng</b> trên 122/122 TCHNCC. Khối lượng lớn + công nghệ cũ + cấu trúc nhập tự do chính là lý do việc chuẩn hoá/ánh xạ là phần khó nhất — và là giá trị OSP mang lại.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. Q&A KỸ THUẬT ============ -->
+<section id="s10">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">10</div>
+      <div>
+        <div class="eyebrow">Trả lời khi bị hỏi sâu</div>
+        <h2>Q&amp;A kỹ thuật thường gặp</h2>
+        <p>Trả lời được ở mức này là đủ tự tin. Sâu hơn → ghi lại, chuyển đầu mối kỹ thuật OSP (trả lời trong 24h).</p>
+      </div>
+    </div>
+
+    <div class="qa"><div class="q"><span class="qm">Q</span>Dữ liệu cũ của tỉnh đang ở định dạng nào, chuyển kiểu gì?</div>
+      <div class="a">Phần lớn nằm trong CSDL quan hệ (ví dụ MySQL) của phần mềm cũ. OSP trích xuất dữ liệu gốc, ánh xạ sang cấu trúc chuẩn 7 nhóm A→G của QĐ 3727 rồi đẩy lên CSDLCC tập trung của Bộ qua API/truyền file theo chuẩn. Không nhập tay lại từ đầu.</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">Q</span>Các trường dữ liệu cũ không khớp chuẩn mới thì sao?</div>
+      <div class="a">Đó là việc <b>chuẩn hoá/mapping</b>. Ví dụ: cơ quan ban hành trước nhập tự do → nay phải map về mã định danh/danh mục dùng chung; đối tượng ngăn chặn trước gộp chung → nay phải tách riêng Cá nhân/Tổ chức theo cấu trúc phân cấp. Công cụ của OSP có bộ quy tắc ánh xạ sẵn; trường hợp lệch lớn sẽ báo cáo Sở rà soát.</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">Q</span>Chuẩn dữ liệu tham chiếu những quy chuẩn nào?</div>
+      <div class="a">Chủ yếu <b>QCVN 09:2025/BCA</b> (thông tin cá nhân, tổ chức, giấy tờ, xe/tàu), <b>QCVN 109:2017/BTTTT</b> (giới tính, dân tộc, quốc tịch), <b>TT 09/2024/TT-BTNMT</b> (dữ liệu đất đai), và <b>QĐ 19/2025/QĐ-TTg</b> (mã đơn vị hành chính mới sau sáp nhập).</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">Q</span>Công chứng điện tử có được xử lý không?</div>
+      <div class="a">Có. Cấu trúc A5/A6 quy định riêng cho công chứng điện tử (trực tiếp/trực tuyến), lưu file văn bản công chứng điện tử (PDF), file sửa lỗi kỹ thuật, thành phần hồ sơ (PDF/PNG/JPG/ZIP), thông tin người &amp; thời gian chuyển đổi từ văn bản giấy sang điện tử. Theo Luật Công chứng 2024 &amp; NĐ 104/2025.</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">Q</span>Hệ thống đặt ở đâu, an toàn thông tin thế nào?</div>
+      <div class="a">CSDLCC tập trung chạy trên hạ tầng Cloud dùng chung do Bộ Tư pháp đầu tư (Trung tâm dữ liệu chính DC + dự phòng DRC). Thiết kế "bảo vệ dữ liệu ngay từ thiết kế" theo NĐ 13/2023/NĐ-CP, mã hoá, phân quyền, giám sát &amp; lưu vết truy cập; đạt cấp độ 3 ATTT trở lên để kết nối CSDL quốc gia về dân cư.</div>
+    </div>
+    <div class="qa"><div class="q"><span class="qm">Q</span>Sau khi chuyển xong thì hệ thống cũ của tỉnh ra sao?</div>
+      <div class="a">Theo lộ trình, sau nghiệm thu &amp; vận hành chính thức (dự kiến từ 10/2026), CSDLCC địa phương sẽ được <b>ngắt</b>, các TCHNCC dùng chung kho tập trung của Bộ qua phần mềm nghiệp vụ kết nối chuẩn. Đây cũng là lý do việc chuyển đổi phải làm dứt điểm, đúng hạn.</div>
+    </div>
+
+    <div class="callout green">
+      <b>Đầu mối kỹ thuật OSP:</b> Mr Thắng — OSP · điều phối triển khai 34 tỉnh · SĐT/Zalo: 037.345.7299. Vướng bất cứ gì về kỹ thuật, giá, hồ sơ thủ tục — nhắn trực tiếp nhóm Zalo/Tammi hỗ trợ triển khai chung của tỉnh; OSP phản hồi sớm nhất.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. CHECKLIST ============ -->
+<section id="s11">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">11</div>
+      <div>
+        <div class="eyebrow">Hành động ngay</div>
+        <h2>Việc cần làm tuần này &amp; đầu mối hỗ trợ</h2>
+        <p>Đội Viettel Tỉnh chuẩn = 3 người: 1 Lãnh đạo (quan hệ Sở/UBND) · 1 CNTT (hỗ trợ remote) · 1 AM cứng (bám Sở, chạy thủ tục).</p>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div>
+        <h3 style="margin-bottom:12px">Tuần này — làm ngay</h3>
+        <div class="check"><div class="box">1</div><p>Nhận <b>danh sách cán bộ Sở</b> (tên + SĐT) từ OSP.</p></div>
+        <div class="check"><div class="box">2</div><p>Đặt lịch gặp <b>Trưởng phòng HC &amp; Bổ trợ tư pháp</b>.</p></div>
+        <div class="check"><div class="box">3</div><p>Mang <b>bộ salekit</b> (OSP soạn sẵn — chỉ điền tên tỉnh).</p></div>
+        <div class="check"><div class="box">4</div><p>Mục tiêu: chốt lịch <b>KHẢO SÁT hiện trạng miễn phí</b>.</p></div>
+        <div class="check"><div class="box">5</div><p>Lập 2 nhóm Zalo chung với Sở: <b>THỦ TỤC</b> &amp; <b>TRIỂN KHAI</b> — kéo OSP + TT SMEs vào.</p></div>
+        <div class="check"><div class="box">6</div><p>Báo kết quả buổi gặp về <b>đầu mối điều phối</b>.</p></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:12px">Năng lực tối thiểu &amp; đầu mối</h3>
+        <div class="card" style="margin-bottom:14px">
+          <p style="font-size:14.5px;color:var(--vt-slate)"><b>Tổ chức được BUỔI LÀM VIỆC TỪ XA</b> giữa Sở và OSP: hẹn lịch cán bộ Sở, chuẩn bị máy + mạng, mở phiên remote (TeamViewer/UltraViewer) và chuyển ID cho OSP — nhờ đó khảo sát &amp; xử lý kỹ thuật không phải chờ OSP đến tỉnh.</p>
+        </div>
+        <div class="card">
+          <p style="font-size:14.5px;color:var(--vt-slate)">
+          • <b>Đầu mối kỹ thuật OSP:</b> Mr Thắng — 037.345.7299 (Zalo)<br>
+          • <b>Đầu mối điều phối TT SMEs:</b> ……… — SĐT ………<br>
+          • <b>Danh sách cán bộ Sở tỉnh mình:</b> OSP gửi kèm<br>
+          <span style="color:var(--vt-grey);font-size:13px">Mọi vướng mắc kỹ thuật / giá / hồ sơ → hỏi ngay 2 đầu mối trên. Không tự hứa, không tự chế số.</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid g3" style="margin-top:24px">
+      <div class="pillar"><div class="big">1</div><h4>Lãnh đạo</h4><p>Mở &amp; giữ quan hệ cấp Sở / UBND</p></div>
+      <div class="pillar"><div class="big">1</div><h4>CNTT</h4><p>Hỗ trợ remote, kỹ thuật cơ bản tại chỗ</p></div>
+      <div class="pillar"><div class="big">1</div><h4>AM cứng</h4><p>Bám Sở, chạy thủ tục, thúc tiến độ</p></div>
+    </div>
+
+    <div class="key-line" style="margin-top:34px">"Quan hệ là của bạn — Kỹ thuật là của OSP — Deadline là 30/9."</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fl">
+      <b>Viettel Tỉnh × OSP · Chuyển đổi CSDL Công chứng</b>
+      <p>Cẩm nang nội bộ dành cho đội đầu mối kinh doanh · Căn cứ QĐ 3727/QĐ-BTP (29/12/2025) &amp; CV 4676/BTP-BTTP</p>
+    </div>
+    <div class="fr">
+      Tài liệu tổng hợp từ Bộ tài liệu đào tạo đầu mối &amp; Tài liệu tọa đàm Bộ Tư pháp.<br>
+      Số liệu &amp; giá mang tính tham chiếu — dự toán chính thức do OSP lập sau khảo sát.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
